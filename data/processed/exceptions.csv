@@ -1,0 +1,63 @@
+order_id,exception_type,carrier,details,financial_exposure_usd,invoice_id
+740,SLA_BREACH,BlueDart,Standard tier: actual 6 days vs target 4 days,0.0,
+5418,SLA_BREACH,SwiftEx,Standard tier: actual 2 days vs target 1 days,0.0,
+7647,SLA_BREACH,FastTrack,Standard tier: actual 1 days vs target 0 days,0.0,
+10809,SLA_BREACH,SwiftEx,Standard tier: actual 1 days vs target 0 days,0.0,
+11319,SLA_BREACH,SwiftEx,Standard tier: actual 5 days vs target 4 days,0.0,
+12783,SLA_BREACH,FastTrack,Standard tier: actual 2 days vs target 1 days,0.0,
+14842,SLA_BREACH,FastTrack,Standard tier: actual 3 days vs target 2 days,0.0,
+16418,SLA_BREACH,BlueDart,Enterprise tier: actual 4 days vs target 2 days,0.0,
+19018,SLA_BREACH,SwiftEx,Standard tier: actual 1 days vs target 0 days,0.0,
+19515,SLA_BREACH,BlueDart,Standard tier: actual 6 days vs target 2 days,0.0,
+20398,SLA_BREACH,SwiftEx,Standard tier: actual 4 days vs target 2 days,0.0,
+21005,SLA_BREACH,FastTrack,Standard tier: actual 2 days vs target 1 days,0.0,
+21094,SLA_BREACH,BlueDart,Standard tier: actual 5 days vs target 4 days,0.0,
+21345,SLA_BREACH,BlueDart,Enterprise tier: actual 6 days vs target 2 days,0.0,
+21563,SLA_BREACH,BlueDart,Enterprise tier: actual 4 days vs target 2 days,0.0,
+34244,SLA_BREACH,SwiftEx,Standard tier: actual 5 days vs target 4 days,0.0,
+35932,SLA_BREACH,SwiftEx,Enterprise tier: actual 3 days vs target 2 days,0.0,
+37031,SLA_BREACH,BlueDart,Standard tier: actual 2 days vs target 1 days,0.0,
+41059,SLA_BREACH,BlueDart,Standard tier: actual 5 days vs target 4 days,0.0,
+41645,SLA_BREACH,BlueDart,Standard tier: actual 6 days vs target 4 days,0.0,
+43347,SLA_BREACH,SwiftEx,Standard tier: actual 3 days vs target 2 days,0.0,
+50730,SLA_BREACH,SwiftEx,Standard tier: actual 2 days vs target 1 days,0.0,
+50782,SLA_BREACH,FastTrack,Standard tier: actual 3 days vs target 2 days,0.0,
+56209,SLA_BREACH,FastTrack,Enterprise tier: actual 5 days vs target 2 days,0.0,
+58610,SLA_BREACH,SwiftEx,Enterprise tier: actual 6 days vs target 2 days,0.0,
+59613,SLA_BREACH,SwiftEx,Standard tier: actual 4 days vs target 2 days,0.0,
+61765,SLA_BREACH,BlueDart,Enterprise tier: actual 6 days vs target 2 days,0.0,
+61936,SLA_BREACH,FastTrack,Standard tier: actual 2 days vs target 1 days,0.0,
+63645,SLA_BREACH,BlueDart,Standard tier: actual 6 days vs target 4 days,0.0,
+65022,SLA_BREACH,FastTrack,Enterprise tier: actual 3 days vs target 2 days,0.0,
+65560,SLA_BREACH,BlueDart,Standard tier: actual 6 days vs target 4 days,0.0,
+67158,SLA_BREACH,BlueDart,Standard tier: actual 4 days vs target 2 days,0.0,
+69131,SLA_BREACH,FastTrack,Standard tier: actual 2 days vs target 1 days,0.0,
+4757,STALLED_SHIPMENT,BlueDart,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+7647,STALLED_SHIPMENT,FastTrack,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+21563,STALLED_SHIPMENT,BlueDart,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+35932,STALLED_SHIPMENT,SwiftEx,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+43347,STALLED_SHIPMENT,SwiftEx,Status: PICKED_UP; No update for 91.0 hours,0.0,
+54861,STALLED_SHIPMENT,FastTrack,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+55752,STALLED_SHIPMENT,SwiftEx,Status: PICKED_UP; No update for 91.0 hours,0.0,
+61936,STALLED_SHIPMENT,FastTrack,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+65471,STALLED_SHIPMENT,FastTrack,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+67081,STALLED_SHIPMENT,SwiftEx,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+69173,STALLED_SHIPMENT,BlueDart,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+69888,STALLED_SHIPMENT,BlueDart,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
+43347,BILLING_OVERCHARGE,SwiftEx,Invoiced $12.50 USD; contracted $10.00 USD,2.5,INV-00001
+4757,BILLING_OVERCHARGE,BlueDart,Invoiced $9.37 USD; contracted $7.50 USD,1.88,INV-00002
+61936,BILLING_OVERCHARGE,FastTrack,Invoiced $17.50 USD; contracted $14.00 USD,3.5,INV-00003
+67081,BILLING_OVERCHARGE,SwiftEx,Invoiced $9.38 USD; contracted $7.50 USD,1.88,INV-00004
+21563,BILLING_OVERCHARGE,BlueDart,Invoiced $12.50 USD; contracted $10.00 USD,2.49,INV-00005
+7647,BILLING_OVERCHARGE,FastTrack,Invoiced $22.50 USD; contracted $18.00 USD,4.5,INV-00006
+55752,CANCELLED_SHIPMENT_CHARGE,SwiftEx,Invoice issued for a cancelled ERP order,9.38,INV-00007
+69173,BILLING_OVERCHARGE,BlueDart,Invoiced $9.37 USD; contracted $7.50 USD,1.88,INV-00008
+54861,BILLING_OVERCHARGE,FastTrack,Invoiced $9.38 USD; contracted $7.50 USD,1.88,INV-00009
+35932,BILLING_OVERCHARGE,SwiftEx,Invoiced $9.38 USD; contracted $7.50 USD,1.88,INV-00010
+69888,BILLING_OVERCHARGE,BlueDart,Invoiced $22.51 USD; contracted $18.00 USD,4.5,INV-00011
+65471,BILLING_OVERCHARGE,FastTrack,Invoiced $9.38 USD; contracted $7.50 USD,1.88,INV-00012
+74613,CANCELLED_SHIPMENT_CHARGE,BlueDart,Invoice issued for a cancelled ERP order,14.0,INV-00056
+13108,CANCELLED_SHIPMENT_CHARGE,FastTrack,Invoice issued for a cancelled ERP order,14.0,INV-00057
+3086,CANCELLED_SHIPMENT_CHARGE,SwiftEx,Invoice issued for a cancelled ERP order,10.0,INV-00058
+32527,CANCELLED_SHIPMENT_CHARGE,BlueDart,Invoice issued for a cancelled ERP order,7.5,INV-00059
+28752,CANCELLED_SHIPMENT_CHARGE,FastTrack,Invoice issued for a cancelled ERP order,10.0,INV-00060
