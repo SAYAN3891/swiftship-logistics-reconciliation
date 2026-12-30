@@ -1,4 +1,4 @@
-# SwiftShip Logistics — Reconciliation & Exception Handover
+# SwiftShip Logistics - Reconciliation & Exception Handover
 
 **Prepared for:** VP, Operations
 **Project:** Order, Carrier Tracking & Billing Reconciliation
@@ -8,25 +8,25 @@
 
 The reconciliation pipeline analysed 65,752 ERP orders, 180,519 order-item records, 216 cleaned carrier tracking events and 60 cleaned invoices.
 
-The 60-order synthetic carrier and billing sample produced **68 exception records across four categories**. The quantified financial exposure is **$93.65**, comprising:
+The 60-order synthetic carrier and billing sample produced **68 exception records across four required categories**. Quantified financial exposure is **$93.65**:
 
-- Rate-based billing overcharges: $28.77 (11 cases).
-- Cancelled-shipment charges: $64.88 (6 cases).
-- SLA breaches: 33 cases; financial impact not quantified.
+- Rate-based billing overcharges: $28.77 across 11 cases.
+- Cancelled-shipment charges: $64.88 across 6 cases.
+- ERP shipping-duration overruns (SLA proxy): 33 cases; financial impact not quantified.
 - Stalled shipments: 10 cases; financial impact not quantified.
-- Orphan or conflicting records: 8 cases; financial impact not quantified.
+- Orphan/conflict records: 8 cases; financial impact not quantified.
 
-The SLA breach rate is **55.93% (33 of 59 eligible tracked orders)**, excluding one cancelled order.
+The ERP shipping-duration overrun rate is **55.93% (33 of 59 eligible tracked ERP orders)**, excluding one cancelled order. This compares ERP-reported actual shipping days against configured SLA targets. It is an SLA proxy, not independent confirmation of carrier-tracking delivery delays.
 
-The $93.65 is identified sample-level exposure, not confirmed recoveries or a monthly savings estimate.
+The $93.65 is sample-level flagged exposure, not confirmed recovery or a monthly savings estimate.
 
 ## 2. Exception Findings
 
 | Required category | Cases | Quantified exposure |
 |---|---:|---:|
-| SLA breach | 33 | Not quantified |
+| ERP shipping-duration overruns (SLA proxy) | 33 | Not quantified |
 | Billing exceptions | 17 | $93.65 |
-| Stalled shipment | 10 | Not quantified |
+| Stalled shipments | 10 | Not quantified |
 | Orphan / conflict | 8 | Not quantified |
 | **Total** | **68** | **$93.65** |
 
@@ -50,17 +50,17 @@ Carrier identities, invoice records, contract rates, FX rates and customer tiers
 
 ## 3. Priority Actions and Root-Cause Evidence
 
-**Priority 1 — Investigate cancelled-shipment charges ($64.88)**
+**Priority 1 - Investigate cancelled-shipment charges ($64.88)**
 
-Six invoices were associated with cancelled ERP orders. Confirm whether the carrier actually performed the service before accepting or rejecting these charges.
+Six invoices were associated with cancelled ERP orders. Confirm whether the carrier actually performed the service before accepting or disputing these charges.
 
-**Priority 2 — Validate rate-based billing overcharges ($28.77)**
+**Priority 2 - Validate rate-based billing overcharges ($28.77)**
 
-Eleven invoices exceeded the synthetic contracted rate. Check each discrepancy against the applicable signed contract and request credit notes where confirmed.
+Eleven invoices exceeded the illustrative contracted rate. Check each discrepancy against the applicable signed contract and request credit notes where confirmed.
 
-**Priority 3 — Resolve SLA and tracking exceptions**
+**Priority 3 - Resolve shipment and data-quality exceptions**
 
-Review 33 SLA breaches and 10 stalled shipments. The stalled-shipment rule identifies in-transit shipments without an update for more than 48 hours. Review the eight orphan/conflict records separately to correct missing mappings and status inconsistencies.
+Review 33 ERP shipping-duration overruns and 10 stalled shipments. The stalled-shipment rule identifies shipments whose latest accepted tracking status is IN_TRANSIT and whose last update is more than 48 hours old. Review the eight orphan/conflict records separately to correct missing mappings and status inconsistencies.
 
 ### Three highest-exposure individual cases
 
@@ -76,9 +76,9 @@ The invoice timestamps are financial-event timestamps, not carrier pickup or del
 
 ## 4. Monthly Savings Opportunity
 
-A reliable monthly savings estimate cannot be calculated from this pilot because the carrier and invoice sample covers only 60 orders, its representativeness as a monthly sample is unproven, and actual carrier contracts and production FX rates are unavailable. SLA and stalled-shipment financial impacts are also unquantified.
+A reliable monthly savings estimate cannot be calculated from this pilot because the carrier and invoice sample covers only 60 orders, its representativeness as a monthly sample is unproven, and actual carrier contracts and production FX rates are unavailable. Financial impacts from ERP shipping-duration overruns and stalled shipments are also unquantified.
 
-**Recommended calculation:** Confirmed monthly invoice discrepancies + confirmed invalid cancellation charges.
+**Recommended calculation:** Confirmed monthly invoice discrepancies plus confirmed invalid cancellation charges.
 
 Collect a complete month of production ERP, carrier and invoice data before setting a monthly savings target.
 
@@ -89,20 +89,21 @@ Collect a complete month of production ERP, carrier and invoice data before sett
 1. Review all six cancelled-shipment invoices.
 2. Request pickup, delivery or service-completion evidence from carriers.
 3. Validate the 11 rate-based overcharges against contracts.
-4. Escalate stalled shipments to the relevant carrier teams.
-5. Review all quarantined records and their rejection reasons.
+4. Escalate the 10 stalled shipments to the relevant carrier teams.
+5. Review all 22 quarantined records and their rejection reasons.
 6. Investigate the eight orphan/conflict records.
+7. Assign owners and track each exception through resolution.
 
 ### Next 30 Days
 
-- **Week 1:** Establish an exception review process with Operations and Finance; prioritise disputed invoices and unresolved shipments.
-- **Weeks 2–4:** Obtain IT/ERP access and production feed credentials, integrate carrier tracking and billing feeds, validate order mappings, and establish automated SLA and stalled-shipment alerts.
+- **Week 1:** Establish an exception review process with Operations and Finance. Prioritise disputed invoices and unresolved shipments.
+- **Weeks 2-4:** Obtain IT/ERP access and production feed credentials. Integrate carrier tracking and billing feeds, validate order mappings, and establish automated SLA and stalled-shipment alerts.
 - Review carrier discrepancies and confirmed credit notes weekly.
 - Maintain an auditable record of exceptions, corrections and recoveries.
 
 ## 6. Operational Runbook
 
-### Scenario A — Carrier feed unavailable
+### Scenario A - Carrier feed unavailable
 
 1. Check API/webhook connectivity, authentication and endpoint availability.
 2. Check the last successful ingestion timestamp.
@@ -111,7 +112,7 @@ Collect a complete month of production ERP, carrier and invoice data before sett
 5. Replay events using webhook IDs to prevent duplicate processing.
 6. Verify event counts and order coverage after recovery.
 
-### Scenario B — Quarantine backlog increasing
+### Scenario B - Quarantine backlog increasing
 
 1. Group rejected records by rejection reason.
 2. Separate duplicate webhook IDs from orphan order IDs.
@@ -129,18 +130,18 @@ Never silently discard invalid records or overwrite original source data.
 | Tracking coverage | Orders with valid tracking / eligible ERP orders |
 | Duplicate webhook rate | Duplicate events / received events |
 | Quarantine rate | Quarantined records / received records |
-| SLA breach rate | Breached eligible shipments / eligible shipments |
+| ERP duration overrun rate (SLA proxy) | ERP-reported duration overruns / eligible tracked ERP orders |
 | Billing discrepancy rate | Discrepant invoices / invoices processed |
 | Recovery rate | Confirmed recovered amount / confirmed disputed amount |
 | Stalled shipment resolution | Time from detection to resolution |
 
-Set numerical targets after establishing a reliable production baseline.
+The pilot ERP duration overrun proxy is 55.93% (33/59). Establish a production baseline before setting numerical targets. Do not interpret this pilot proxy as a carrier-confirmed delivery SLA rate.
 
 ## 8. Communication Drafts
 
 ### A. Carrier dispute email
 
-**Subject: Request for Service Evidence — Cancelled-Order Invoice Review**
+**Subject: Request for Service Evidence - Cancelled-Order Invoice Review**
 
 Dear [Carrier Contact],
 

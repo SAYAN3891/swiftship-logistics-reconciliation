@@ -214,7 +214,7 @@ c1.metric(
 )
 
 c2.metric(
-    "SLA breach rate",
+    "ERP Shipping-Duration Overrun Rate (SLA Proxy)",
     f"{sla_rate:.2f}%",
     delta=f"{sla_breach_count} / {sla_eligible_count} eligible"
 )
@@ -248,7 +248,7 @@ else:
         overview_data["exception_type"].replace({
             "BILLING_OVERCHARGE": "BILLING EXCEPTIONS",
             "CANCELLED_SHIPMENT_CHARGE": "BILLING EXCEPTIONS",
-            "SLA_BREACH": "SLA BREACH",
+            "SLA_BREACH": "ERP DURATION OVERRUN (SLA PROXY)",
             "STALLED_SHIPMENT": "STALLED SHIPMENT",
             "ORPHAN_OR_CONFLICT": "ORPHAN / CONFLICT"
         })
@@ -464,7 +464,10 @@ q2.metric(
 st.caption(
     "Financial figures use synthetic FX conversion and synthetic contract "
     "rates. Carrier identities and customer tiers are simulated. "
-    "The SLA breach rate uses eligible tracked ERP orders and excludes "
-    "cancelled orders. This dashboard is an analytical demonstration, "
-    "not a production financial ledger."
+    "The ERP shipping-duration overrun rate is an SLA proxy. It compares "
+    "ERP-reported actual shipping days against the configured SLA target "
+    "for eligible tracked ERP orders and excludes cancelled orders. "
+    "It does not independently confirm carrier-tracking delivery delays. "
+    "This dashboard is an analytical demonstration, not a production "
+    "financial ledger."
 )

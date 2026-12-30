@@ -1,6 +1,6 @@
-# SwiftShip Logistics — Order Reconciliation System
+# SwiftShip Logistics - Order Reconciliation System
 
-An end-to-end logistics reconciliation system that identifies shipment exceptions, billing discrepancies, SLA breaches and stalled shipments across ERP, carrier tracking and invoice data.
+An end-to-end logistics reconciliation system that identifies shipment exceptions, billing discrepancies, ERP shipping-duration overruns and stalled shipments across ERP, carrier tracking and invoice data.
 
 ## Project Overview
 
@@ -27,7 +27,7 @@ This project demonstrates how fragmented logistics data can be cleaned, validate
 
 | Category | Cases | Financial exposure |
 |---|---:|---:|
-| SLA breaches | 33 | Not quantified |
+| ERP shipping-duration overruns (SLA proxy) | 33 | Not quantified |
 | Billing exceptions | 17 | $93.65 |
 | Stalled shipments | 10 | Not quantified |
 | Orphan / conflict | 8 | Not quantified |
@@ -53,7 +53,7 @@ All financial calculations are performed in Python using illustrative contract r
 1. **ERP transformation:** Extracts and transforms order and order-item information.
 2. **Tracking ingestion:** Generates and cleans carrier webhook records, handling duplicates, out-of-order events and orphan references.
 3. **Billing ingestion:** Processes invoice records, normalises currencies and identifies duplicate and orphan invoices.
-4. **Reconciliation:** Detects SLA breaches, billing discrepancies, cancelled-shipment charges, stalled shipments and orphan/conflicting records.
+4. **Reconciliation:** Detects ERP shipping-duration overruns, billing discrepancies, cancelled-shipment charges, stalled shipments and orphan/conflicting records.
 5. **Evidence generation:** Combines ERP, tracking and invoice information for exception investigation.
 6. **Dashboard:** Provides operational KPIs, filters, carrier summaries and order-level investigation.
 
@@ -69,28 +69,28 @@ All financial calculations are performed in Python using illustrative contract r
 
 ```text
 swiftship-logistics-reconciliation/
-│
-├── dashboard/
-│   └── app.py
-│
-├── data/
-│   ├── processed/
-│   ├── raw/
-│   └── synthetic/
-│
-├── src/
-│   ├── transform_erp.py
-│   ├── validate_erp.py
-│   ├── generate_tracking.py
-│   ├── clean_tracking.py
-│   ├── generate_billing.py
-│   ├── clean_billing.py
-│   ├── reconcile.py
-│   └── build_case_evidence.py
-│
-├── CUSTOMER_HANDOVER.md
-├── requirements.txt
-└── README.md
+|
+|-- dashboard/
+|   |-- app.py
+|
+|-- data/
+|   |-- processed/
+|   |-- raw/
+|   |-- synthetic/
+|
+|-- src/
+|   |-- transform_erp.py
+|   |-- validate_erp.py
+|   |-- generate_tracking.py
+|   |-- clean_tracking.py
+|   |-- generate_billing.py
+|   |-- clean_billing.py
+|   |-- reconcile.py
+|   |-- build_case_evidence.py
+|
+|-- CUSTOMER_HANDOVER.md
+|-- requirements.txt
+|-- README.md
 ```
 
 ## Run Locally
@@ -122,15 +122,17 @@ streamlit run dashboard/app.py
 - Latest tracking status is determined using event timestamps.
 - Duplicate invoices are identified during billing cleaning.
 - Reconciliation and financial calculations are performed programmatically.
+- Re-running the pipeline regenerates outputs rather than appending duplicate exception records.
 
-## Limitations
+## Limitations and Assumptions
 
 - Carrier identities and invoice feeds are synthetic.
 - Only 60 orders have matching carrier tracking and invoice records.
 - Enterprise and Standard customer tiers are simulated.
 - Contract rates and currency conversion rates are illustrative.
-- The $93.65 exposure is a sample-level finding, not a confirmed recovery or monthly savings estimate.
-- The SLA breach rate is calculated on eligible tracked ERP orders, excluding cancelled orders.
+- The $93.65 exposure is a sample-level finding, not confirmed recovery or a monthly savings estimate.
+- The 33 ERP shipping-duration overruns compare ERP-reported actual shipping days against configured SLA targets. This is an SLA proxy, not independent confirmation of carrier-tracking delivery delays.
+- The 55.93% overrun rate uses 33 cases out of 59 eligible tracked ERP orders, excluding one cancelled order.
 
 See `CUSTOMER_HANDOVER.md` for the operational diagnosis, priority actions, root-cause evidence, customer communication drafts, runbook and 30-day KPI plan.
 
