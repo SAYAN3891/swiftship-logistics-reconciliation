@@ -36,9 +36,7 @@ order_id,exception_type,carrier,details,financial_exposure_usd,invoice_id
 7647,STALLED_SHIPMENT,FastTrack,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
 21563,STALLED_SHIPMENT,BlueDart,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
 35932,STALLED_SHIPMENT,SwiftEx,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
-43347,STALLED_SHIPMENT,SwiftEx,Status: PICKED_UP; No update for 91.0 hours,0.0,
 54861,STALLED_SHIPMENT,FastTrack,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
-55752,STALLED_SHIPMENT,SwiftEx,Status: PICKED_UP; No update for 91.0 hours,0.0,
 61936,STALLED_SHIPMENT,FastTrack,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
 65471,STALLED_SHIPMENT,FastTrack,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
 67081,STALLED_SHIPMENT,SwiftEx,Status: IN_TRANSIT; No update for 72.0 hours,0.0,
@@ -61,3 +59,11 @@ order_id,exception_type,carrier,details,financial_exposure_usd,invoice_id
 3086,CANCELLED_SHIPMENT_CHARGE,SwiftEx,Invoice issued for a cancelled ERP order,10.0,INV-00058
 32527,CANCELLED_SHIPMENT_CHARGE,BlueDart,Invoice issued for a cancelled ERP order,7.5,INV-00059
 28752,CANCELLED_SHIPMENT_CHARGE,FastTrack,Invoice issued for a cancelled ERP order,10.0,INV-00060
+900000,ORPHAN_OR_CONFLICT,SwiftEx,Orphan tracking record: WH-ORPHAN-001; no matching ERP order,0.0,
+900001,ORPHAN_OR_CONFLICT,BlueDart,Orphan tracking record: WH-ORPHAN-002; no matching ERP order,0.0,
+900002,ORPHAN_OR_CONFLICT,FastTrack,Orphan tracking record: WH-ORPHAN-003; no matching ERP order,0.0,
+900003,ORPHAN_OR_CONFLICT,SwiftEx,Orphan tracking record: WH-ORPHAN-004; no matching ERP order,0.0,
+900004,ORPHAN_OR_CONFLICT,BlueDart,Orphan tracking record: WH-ORPHAN-005; no matching ERP order,0.0,
+950000,ORPHAN_OR_CONFLICT,SwiftEx,Orphan invoice: INV-ORPHAN-001; no matching ERP order,0.0,INV-ORPHAN-001
+950001,ORPHAN_OR_CONFLICT,BlueDart,Orphan invoice: INV-ORPHAN-002; no matching ERP order,0.0,INV-ORPHAN-002
+55752,ORPHAN_OR_CONFLICT,SwiftEx,"Status conflict: ERP order is CANCELED, but carrier's latest event is PICKED_UP at 2017-03-28 01:03:00",0.0,

@@ -1,33 +1,41 @@
 # SwiftShip Logistics — Reconciliation & Exception Handover
 
-**Prepared for:** VP, Operations  
-**Project:** Order, Carrier Tracking & Billing Reconciliation  
+**Prepared for:** VP, Operations
+**Project:** Order, Carrier Tracking & Billing Reconciliation
 **Status:** Demonstration / Pilot Analysis
 
 ## 1. Executive Summary
 
 The reconciliation pipeline analysed 65,752 ERP orders, 180,519 order-item records, 216 cleaned carrier tracking events and 60 cleaned invoices.
 
-The synthetic carrier feed covers only 60 orders. Within this sample, the pipeline identified **62 exception records** across four categories.
+The 60-order synthetic carrier and billing sample produced **68 exception records across four categories**. The quantified financial exposure is **$93.65**, comprising:
 
-Total quantified financial exposure is **$93.65**:
+- Rate-based billing overcharges: $28.77 (11 cases).
+- Cancelled-shipment charges: $64.88 (6 cases).
+- SLA breaches: 33 cases; financial impact not quantified.
+- Stalled shipments: 10 cases; financial impact not quantified.
+- Orphan or conflicting records: 8 cases; financial impact not quantified.
 
-- Cancelled shipment charges: $64.88
-- Billing overcharges: $28.77
-- SLA breaches: 33 cases, financial impact not quantified.
-- Stalled shipments: 12 cases, financial impact not quantified.
+The SLA breach rate is **55.93% (33 of 59 eligible tracked orders)**, excluding one cancelled order.
 
-This is a sample-level finding, not a verified monthly loss estimate.
+The $93.65 is identified sample-level exposure, not confirmed recoveries or a monthly savings estimate.
 
-## 2. Key Findings
+## 2. Exception Findings
 
-| Exception | Cases | Quantified exposure |
+| Required category | Cases | Quantified exposure |
 |---|---:|---:|
-| Cancelled shipment charges | 6 | $64.88 |
-| Billing overcharges | 11 | $28.77 |
-| SLA breaches | 33 | Not quantified |
-| Stalled shipments | 12 | Not quantified |
-| **Total** | **62** | **$93.65** |
+| SLA breach | 33 | Not quantified |
+| Billing exceptions | 17 | $93.65 |
+| Stalled shipment | 10 | Not quantified |
+| Orphan / conflict | 8 | Not quantified |
+| **Total** | **68** | **$93.65** |
+
+Billing exception breakdown:
+
+- 11 rate-based overcharges: $28.77.
+- 6 cancelled-shipment charges: $64.88.
+
+The eight orphan/conflict records comprise five tracking records with orphan order IDs, two billing records with orphan order IDs and one ERP/carrier status conflict.
 
 ### Financial exposure by carrier
 
@@ -36,96 +44,85 @@ This is a sample-level finding, not a verified monthly loss estimate.
 | FastTrack | $35.76 |
 | BlueDart | $32.25 |
 | SwiftEx | $25.64 |
+| **Total** | **$93.65** |
 
-Carrier names and contracted rates are synthetic demonstration data.
+Carrier identities, invoice records, contract rates, FX rates and customer tiers are synthetic demonstration data.
 
-## 3. Three Priority Actions
+## 3. Priority Actions and Root-Cause Evidence
 
-**Priority 1 — Investigate cancelled shipment charges**
+**Priority 1 — Investigate cancelled-shipment charges ($64.88)**
 
-Six invoices were associated with cancelled ERP orders, representing $64.88 in exposure.
+Six invoices were associated with cancelled ERP orders. Confirm whether the carrier actually performed the service before accepting or rejecting these charges.
 
-Request carrier pickup and delivery evidence before approving these charges. Five of the six orders have no matching tracking event in the supplied feed.
+**Priority 2 — Validate rate-based billing overcharges ($28.77)**
 
-**Priority 2 — Dispute billing overcharges**
+Eleven invoices exceeded the synthetic contracted rate. Check each discrepancy against the applicable signed contract and request credit notes where confirmed.
 
-Eleven invoices exceeded the synthetic contracted rate, creating $28.77 in identified overcharges.
+**Priority 3 — Resolve SLA and tracking exceptions**
 
-Validate invoice calculations against the applicable contract and request credit notes where discrepancies are confirmed.
+Review 33 SLA breaches and 10 stalled shipments. The stalled-shipment rule identifies in-transit shipments without an update for more than 48 hours. Review the eight orphan/conflict records separately to correct missing mappings and status inconsistencies.
 
-**Priority 3 — Resolve SLA and stalled shipments**
+### Three highest-exposure individual cases
 
-Thirty-three SLA breaches and twelve shipments with no update for more than 48 hours were detected.
+| Order ID | Carrier | Invoice ID | Invoice timestamp | Invoiced | Contracted | USD exposure |
+|---|---|---|---|---:|---:|---:|
+| 13108 | FastTrack | INV-00057 | 2015-07-14 07:57:00 | INR 1,166.67 | INR 1,166.67 | $14.00 |
+| 74613 | BlueDart | INV-00056 | 2017-12-28 03:54:00 | EUR 12.96 | EUR 12.96 | $14.00 |
+| 28752 | FastTrack | INV-00060 | 2016-02-27 16:45:00 | INR 833.33 | INR 833.33 | $10.00 |
 
-Escalate stalled shipments to the relevant carrier and introduce automated SLA alerts.
+All three ERP orders have a `CANCELED` status. Their invoice amounts match their recorded contracted amounts, so these are cancellation-related charges, not rate-based overcharges. No accepted tracking events were found for these three orders in the supplied feed.
 
-## 4. Priority Case Evidence
+The invoice timestamps are financial-event timestamps, not carrier pickup or delivery timestamps. Carrier service evidence is required before determining whether the charges are recoverable.
 
-| Order | Exception | Carrier | Invoice | Exposure |
-|---|---|---|---|---:|
-| 13108 | Cancelled shipment | FastTrack | INV-00057 | $14.00 |
-| 74613 | Cancelled shipment | BlueDart | INV-00056 | $14.00 |
-| 28752 | Cancelled shipment | FastTrack | INV-00060 | $10.00 |
+## 4. Monthly Savings Opportunity
 
-The above cancellation charges are based on full invoice values converted using synthetic FX rates. The evidence does not establish that the carriers failed to collect these shipments.
+A reliable monthly savings estimate cannot be calculated from this pilot because the carrier and invoice sample covers only 60 orders, its representativeness as a monthly sample is unproven, and actual carrier contracts and production FX rates are unavailable. SLA and stalled-shipment financial impacts are also unquantified.
 
-## 5. Monthly Savings Opportunity
+**Recommended calculation:** Confirmed monthly invoice discrepancies + confirmed invalid cancellation charges.
 
-A defensible monthly savings estimate cannot be calculated from the current sample because:
+Collect a complete month of production ERP, carrier and invoice data before setting a monthly savings target.
 
-- Carrier invoices cover only 60 orders.
-- The dataset is not demonstrated to be a representative monthly sample.
-- Actual carrier contracts and production FX rates are unavailable.
-- SLA and stalled-shipment financial impacts have not been quantified.
-
-**Recommended calculation:**
-
-Monthly recoverable billing value = Confirmed monthly invoice discrepancies + Confirmed invalid cancellation charges.
-
-Collect at least one complete month of production ERP, carrier and invoice data before publishing a monthly savings target.
-
-## 6. Operational Action Plan
+## 5. Operational Action Plan
 
 ### Day 1
 
-1. Review the six cancelled-shipment invoices.
-2. Request carrier evidence for the five cases without matching tracking events.
-3. Validate the eleven overcharge invoices against signed contracts.
-4. Escalate twelve stalled shipments.
-5. Review the quarantine queue and confirm duplicate/orphan reasons.
+1. Review all six cancelled-shipment invoices.
+2. Request pickup, delivery or service-completion evidence from carriers.
+3. Validate the 11 rate-based overcharges against contracts.
+4. Escalate stalled shipments to the relevant carrier teams.
+5. Review all quarantined records and their rejection reasons.
+6. Investigate the eight orphan/conflict records.
 
 ### Next 30 Days
 
-- Integrate production carrier webhook feeds.
-- Establish a central order-to-invoice reconciliation process.
-- Automate SLA and stalled-shipment alerts.
-- Introduce carrier billing exception reports.
-- Track confirmed credits and recoveries.
-- Review exception trends weekly with Operations and Finance.
+- **Week 1:** Establish an exception review process with Operations and Finance; prioritise disputed invoices and unresolved shipments.
+- **Weeks 2–4:** Obtain IT/ERP access and production feed credentials, integrate carrier tracking and billing feeds, validate order mappings, and establish automated SLA and stalled-shipment alerts.
+- Review carrier discrepancies and confirmed credit notes weekly.
+- Maintain an auditable record of exceptions, corrections and recoveries.
 
-## 7. Operational Runbook
+## 6. Operational Runbook
 
 ### Scenario A — Carrier feed unavailable
 
-1. Confirm carrier API or webhook connectivity.
-2. Check authentication, endpoint availability and recent ingestion timestamps.
+1. Check API/webhook connectivity, authentication and endpoint availability.
+2. Check the last successful ingestion timestamp.
 3. Preserve incoming payloads for replay.
 4. Notify the integration owner and Operations.
-5. Replay events using webhook event IDs to prevent duplicates.
-6. Validate event counts and order coverage after recovery.
+5. Replay events using webhook IDs to prevent duplicate processing.
+6. Verify event counts and order coverage after recovery.
 
 ### Scenario B — Quarantine backlog increasing
 
-1. Review quarantine records by rejection reason.
+1. Group rejected records by rejection reason.
 2. Separate duplicate webhook IDs from orphan order IDs.
-3. Check whether orphan orders exist in ERP.
-4. Correct mapping or source data where appropriate.
-5. Replay corrected records through the idempotent cleaning pipeline.
-6. Maintain an audit trail of rejected and replayed records.
+3. Verify orphan orders against ERP.
+4. Correct source data or mapping issues where appropriate.
+5. Replay corrected records through the idempotent pipeline.
+6. Retain an audit trail of rejected, corrected and replayed records.
 
 Never silently discard invalid records or overwrite original source data.
 
-## 8. 30-Day KPIs
+## 7. 30-Day KPIs
 
 | KPI | Measurement |
 |---|---|
@@ -137,7 +134,51 @@ Never silently discard invalid records or overwrite original source data.
 | Recovery rate | Confirmed recovered amount / confirmed disputed amount |
 | Stalled shipment resolution | Time from detection to resolution |
 
-Set numerical targets after collecting a reliable production baseline.
+Set numerical targets after establishing a reliable production baseline.
+
+## 8. Communication Drafts
+
+### A. Carrier dispute email
+
+**Subject: Request for Service Evidence — Cancelled-Order Invoice Review**
+
+Dear [Carrier Contact],
+
+During our reconciliation review, we identified three priority invoices associated with ERP orders marked as cancelled:
+
+| Order ID | Invoice ID | Invoice amount |
+|---|---|---:|
+| 13108 | INV-00057 | INR 1,166.67 |
+| 74613 | INV-00056 | EUR 12.96 |
+| 28752 | INV-00060 | INR 833.33 |
+
+The recorded invoice amounts match the contracted amounts. However, the ERP records show cancelled orders, and no accepted tracking events were found for these three orders in the supplied feed.
+
+Please provide the relevant pickup, delivery or service-completion evidence and confirm whether these charges are valid.
+
+If the services were not performed, please advise on the applicable invoice cancellation or credit-note process.
+
+Regards,
+[Your Name]
+Operations Reconciliation Team
+
+### B. Customer update email
+
+**Subject: Update on Your Shipment Reconciliation Review**
+
+Dear [Customer Name],
+
+We are reviewing shipment and billing records to ensure that order statuses and associated charges are correctly reconciled.
+
+Our review identified discrepancies between certain order records and associated carrier billing information. We are checking the relevant records with the carrier before confirming the outcome.
+
+We will share a further update once verification is complete.
+
+Thank you for your patience.
+
+Regards,
+[Your Name]
+Customer Operations Team
 
 ## 9. Data and Methodology Limitations
 
@@ -145,10 +186,12 @@ Set numerical targets after collecting a reliable production baseline.
 - Carrier identities and invoice records are synthetic.
 - Enterprise/Standard tiers are simulated using a deterministic customer-ID rule.
 - FX conversion rates and contract prices are illustrative, not live market or contractual values.
-- Out-of-order tracking events are retained and latest status is selected using event timestamps.
+- Out-of-order tracking events are retained; latest status is selected using event timestamps.
 - Duplicate webhook IDs and orphan records are quarantined with rejection reasons.
-- The current pilot has 60 tracked orders out of 65,752 ERP orders.
+- The pilot covers 60 tracked orders out of 65,752 ERP orders.
+- Financial calculations are performed by the Python reconciliation pipeline.
+- The dashboard is an analytical demonstration, not a production financial ledger.
 
-The dashboard is an analytical demonstration, not a production financial ledger.
+## 10. Recommendation
 
-**Recommendation:** Proceed with a controlled production-data pilot integrating ERP, carrier tracking and billing feeds before committing to a monthly savings target.
+Proceed with a controlled production-data pilot integrating ERP, carrier tracking and billing feeds. Validate carrier service evidence, confirm recoverable billing discrepancies, and establish a reliable production baseline before committing to a monthly savings target.
