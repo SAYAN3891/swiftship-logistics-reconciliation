@@ -1,10 +1,10 @@
 # SwiftShip Logistics — Order Reconciliation System
 
-An end-to-end reconciliation pipeline that identifies shipment exceptions, billing discrepancies, SLA breaches and stalled shipments across ERP, carrier tracking and invoice data.
+An end-to-end logistics reconciliation system that identifies shipment exceptions, billing discrepancies, SLA breaches and stalled shipments across ERP, carrier tracking and invoice data.
 
 ## Project Overview
 
-This project demonstrates how fragmented logistics data can be cleaned, reconciled and converted into actionable operational insights.
+This project demonstrates how fragmented logistics data can be cleaned, validated, reconciled and converted into actionable operational insights.
 
 ### Key Results
 
@@ -13,29 +13,49 @@ This project demonstrates how fragmented logistics data can be cleaned, reconcil
 | ERP orders | 65,752 |
 | ERP order items | 180,519 |
 | Tracked orders | 60 |
+| Raw tracking events | 233 |
 | Clean tracking events | 216 |
+| Quarantined tracking records | 17 |
+| Raw invoices | 65 |
 | Clean invoices | 60 |
-| Exception records | 62 |
+| Quarantined billing records | 5 |
+| Total exception records | 68 |
 | Quantified financial exposure | $93.65 |
-| Quarantined records | 22 |
+| Total quarantined records | 22 |
 
 ## Exception Categories
 
-- 33 SLA breaches
-- 12 stalled shipments
-- 11 billing overcharges
-- 6 cancelled shipment charges
+| Category | Cases | Financial exposure |
+|---|---:|---:|
+| SLA breaches | 33 | Not quantified |
+| Billing exceptions | 17 | $93.65 |
+| Stalled shipments | 10 | Not quantified |
+| Orphan / conflict | 8 | Not quantified |
+| **Total** | **68** | **$93.65** |
 
-Financial exposure is calculated using synthetic contract rates and illustrative FX conversions.
+Billing exceptions comprise:
+- 11 rate-based overcharges: $28.77.
+- 6 cancelled-shipment charges: $64.88.
+
+### Financial Exposure by Carrier
+
+| Carrier | Exposure |
+|---|---:|
+| FastTrack | $35.76 |
+| BlueDart | $32.25 |
+| SwiftEx | $25.64 |
+| **Total** | **$93.65** |
+
+All financial calculations are performed in Python using illustrative contract rates and synthetic FX conversion rates.
 
 ## Architecture
 
-1. ERP transformation: extracts order and order-item information.
-2. Tracking ingestion: generates and cleans carrier webhook records.
-3. Billing ingestion: generates and cleans invoice records.
-4. Reconciliation: detects SLA, billing, cancellation and stalled-shipment exceptions.
-5. Evidence generation: joins ERP, tracking and invoice records.
-6. Dashboard: provides exception filters, financial KPIs and order-level investigation.
+1. **ERP transformation:** Extracts and transforms order and order-item information.
+2. **Tracking ingestion:** Generates and cleans carrier webhook records, handling duplicates, out-of-order events and orphan references.
+3. **Billing ingestion:** Processes invoice records, normalises currencies and identifies duplicate and orphan invoices.
+4. **Reconciliation:** Detects SLA breaches, billing discrepancies, cancelled-shipment charges, stalled shipments and orphan/conflicting records.
+5. **Evidence generation:** Combines ERP, tracking and invoice information for exception investigation.
+6. **Dashboard:** Provides operational KPIs, filters, carrier summaries and order-level investigation.
 
 ## Technology Stack
 
@@ -45,13 +65,41 @@ Financial exposure is calculated using synthetic contract rates and illustrative
 - CSV-based data processing
 - Git and GitHub
 
+## Repository Structure
+
+```text
+swiftship-logistics-reconciliation/
+│
+├── dashboard/
+│   └── app.py
+│
+├── data/
+│   ├── processed/
+│   ├── raw/
+│   └── synthetic/
+│
+├── src/
+│   ├── transform_erp.py
+│   ├── validate_erp.py
+│   ├── generate_tracking.py
+│   ├── clean_tracking.py
+│   ├── generate_billing.py
+│   ├── clean_billing.py
+│   ├── reconcile.py
+│   └── build_case_evidence.py
+│
+├── CUSTOMER_HANDOVER.md
+├── requirements.txt
+└── README.md
+```
+
 ## Run Locally
 
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd swiftship_project
+git clone https://github.com/SAYAN3891/swiftship-logistics-reconciliation.git
+cd swiftship-logistics-reconciliation
 ```
 
 Install dependencies:
@@ -66,22 +114,26 @@ Launch the dashboard:
 streamlit run dashboard/app.py
 ```
 
-## Data Quality
+## Data Quality and Validation
 
-The pipeline quarantines duplicate webhook IDs and orphan order references rather than silently discarding them.
-
-Out-of-order tracking events are retained and the latest event is determined using event timestamps.
+- Duplicate webhook IDs are detected and quarantined.
+- Orphan tracking and billing records are quarantined with rejection reasons.
+- Out-of-order tracking events are retained.
+- Latest tracking status is determined using event timestamps.
+- Duplicate invoices are identified during billing cleaning.
+- Reconciliation and financial calculations are performed programmatically.
 
 ## Limitations
 
-- The carrier and invoice feeds are synthetic.
+- Carrier identities and invoice feeds are synthetic.
 - Only 60 orders have matching carrier tracking and invoice records.
-- Customer tiers are simulated.
+- Enterprise and Standard customer tiers are simulated.
 - Contract rates and currency conversion rates are illustrative.
-- The $93.65 exposure is a sample-level finding, not a monthly savings estimate.
+- The $93.65 exposure is a sample-level finding, not a confirmed recovery or monthly savings estimate.
+- The SLA breach rate is calculated on eligible tracked ERP orders, excluding cancelled orders.
 
-See `CUSTOMER_HANDOVER.md` for the operational diagnosis, recommendations, runbook and KPI plan.
+See `CUSTOMER_HANDOVER.md` for the operational diagnosis, priority actions, root-cause evidence, customer communication drafts, runbook and 30-day KPI plan.
 
 ## Disclaimer
 
-This is a demonstration reconciliation system and is not a production financial ledger.
+This is a demonstration reconciliation system, not a production financial ledger. Production deployment requires validated ERP, carrier and billing integrations, actual contractual rates and approved currency conversion sources.
